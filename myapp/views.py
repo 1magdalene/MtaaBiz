@@ -54,6 +54,6 @@ def edit(request, id):
         editappointment.subject = request.POST['subject']
         editappointment.message = request.POST['message']
         editappointment.save()
-        return redirect('/show')
+        return redirect('show')
     else:
-        return render(request, 'edit.html')
+        return render(request, 'edit.html', {'contact': editappointment})
