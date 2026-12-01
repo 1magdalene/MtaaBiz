@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from myapp.models import *
 
 # Create your views here.
@@ -40,3 +40,20 @@ def register(request):
 def show(request):
     all = Contact.objects.all()
     return render(request, 'show.html', {'all': all })
+
+def delete(request, id):
+    contact = Contact.objects.get(id=id)
+    contact.delete()
+    return redirect('/show')
+
+def edit(request, id):
+    editappointment = get_object_or_404(Contact, id=id)
+    if request.method == 'POST':
+        editappointment.name = request.POST['name']
+        editappointment.email = request.POST['email']
+        editappointment.subject = request.POST['subject']
+        editappointment.message = request.POST['message']
+        editappointment.save()
+        return redirect('/show')
+    else:
+        return render(request, 'edit.html')
